@@ -17,39 +17,7 @@ The `portfolio` folder showcases selected projects across web development and em
 
 ## Setup
 
-<<<<<<< HEAD
-### **Backend & Services**
-* **Form Handling:** [Formspree](https://formspree.io) (Serverless contact form endpoint)
-* **Backend Frameworks:** Python (Django / Flask)
-
-### **Hardware & IoT**
-* **Microcontrollers:** ESP32, ESP32-S3, Arduino
-* **Protocols & Cloud:** MQTT, Ubidots IoT Platform, Ultrasonic/Environmental Sensors
-
----
-
-## 📂 Featured Projects in Portfolio
-
-1. **[MakerHub MM](https://makerhub-mm.vercel.app/)** — A community hub and marketplace platform for IoT enthusiasts in Myanmar.
-2. **[IoT Accessories Store](https://iot-store-html-css.vercel.app/)** — A minimalist, responsive e-commerce frontend tailored for hardware gear and microcontroller components.
-3. **[ESP32-S3 Water & Motor Control](https://github.com/ThoonPhyoAung/esp32-ubidots-waterlevel)** — A dual-mode smart water management system with real-time Ubidots cloud monitoring and MQTT rate-limit safeguards.
-4. **[Personal Portfolio Website](https://thoonphyoaung.vercel.app/)** — This website, featuring full contact integration and project showcases.
-
----
-
-## 🏗️ Author
-
-* **Name:** Thoon Phyo Aung
-* **Role:** Full-Stack Web & IoT Developer
-* **GitHub:** [@ThoonPhyoAung](https://github.com/ThoonPhyoAung)
-* **Live Portfolio:** [https://thoonphyoaung.vercel.app/](https://thoonphyoaung.vercel.app/)
-
----
-
-*Designed and developed through developer grit & AI collaboration.*
-=======
 1. **Clone the repository and navigate to the `portfolio` folder**
    ```bash
    git clone [https://github.com/ThoonPhyoAung/Lets_TechClub_fullstack-course.git](https://github.com/ThoonPhyoAung/Lets_TechClub_fullstack-course.git)
    cd Lets_TechClub_fullstack-course/portfolio
->>>>>>> 9c153db (Add v3 fullstack class portfolio)

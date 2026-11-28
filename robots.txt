@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://thoonphyoaung.vercel.app/sitemap.xml
