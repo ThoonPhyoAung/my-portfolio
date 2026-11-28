@@ -1,1521 +1,852 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-    <!-- favicon -->
-    <link rel="shortcut icon" href="images/edit-code.png" type="image/x-icon" />
-
-    <!-- Bootstrap CSS -->
-    <link
-      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-      rel="stylesheet"
+    <meta
+      name="description"
+      content="Portfolio of Thoon Phyo Aung (@Rane) — Software Developer specializing in Full-Stack Web Development and Embedded IoT Systems."
     />
+    <title>Thoon Phyo Aung | Full-Stack Developer &amp; IoT Enthusiast</title>
 
-    <!-- Fontawsom cdn link -->
+    <!-- Favicon -->
     <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="assets/favicon-32x32.png"
     />
-
-    <!-- animate.css link -->
     <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"
+      rel="icon"
+      type="image/png"
+      sizes="16x16"
+      href="assets/favicon-16x16.png"
     />
+    <link rel="shortcut icon" href="assets/favicon.ico" />
 
-    <!-- (main.css) -->
     <link rel="stylesheet" href="css/style.css" />
-
-    <title>Thoon Phyo Aung | Developer</title>
+    <script src="js/main.js" defer></script>
   </head>
-  <body>
-    <!-- nav section -->
-    <nav class="navbar navbar-expand-lg fixed-top p-2">
+  <body id="top">
+    <!-- mouse pointer -->
+    <div
+      class="pointer-fx-layer"
+      id="pointer-fx-layer"
+      aria-hidden="true"
+    ></div>
+
+    <!-- ================= FLOATING PILL HEADER & NAVIGATION ================= -->
+    <header class="site-header">
       <div class="container">
-        <a class="navbar-brand text-info fs-3 fw-bold" href="#">
-          <i class="fa-solid fa-microchip me-2"></i>
-          Thoon Phyo Aung
-        </a>
-        <button
-          class="navbar-toggler"
-          type="button"
-          data-bs-toggle="collapse"
-          data-bs-target="#navbarTogglerDemo02"
-          aria-controls="navbarTogglerDemo02"
-          aria-expanded="false"
-          aria-label="Toggle navigation"
-        >
-          <span class="navbar-toggler-icon"></span>
-        </button>
-        <div
-          class="collapse navbar-collapse justify-content-end"
-          id="navbarTogglerDemo02"
-        >
-          <ul class="navbar-nav nav-underline fs-6">
-            <li class="nav-item">
-              <a class="nav-link" aria-current="page" href="#hero">Home</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="#about">About</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="#skills">Skills</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="#projects">Projects</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="#contact">Contact</a>
-            </li>
-          </ul>
+        <div class="nav-pill">
+          <a href="#hero" class="brand-logo" aria-label="Thoon Phyo Aung Home">
+            <svg
+              class="brand-icon"
+              viewBox="0 0 24 24"
+              width="20"
+              height="20"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M12 19h8"></path>
+              <path d="m4 17 6-6-6-6"></path>
+            </svg>
+            <span>
+              <span class="brand-bracket" aria-hidden="true">&lt;</span
+              >Rane<span class="brand-bracket" aria-hidden="true">/&gt;</span>
+            </span>
+          </a>
+
+          <nav class="desktop-nav" aria-label="Primary Navigation">
+            <ul class="nav-list">
+              <li><a href="#about" class="nav-link">About</a></li>
+              <li><a href="#skills" class="nav-link">Skills</a></li>
+              <li><a href="#what-i-do" class="nav-link">What I Do</a></li>
+              <li><a href="#projects" class="nav-link">Projects</a></li>
+              <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+          </nav>
+
+          <div class="header-actions">
+            <button
+              type="button"
+              id="theme-toggle"
+              class="icon-btn theme-toggle"
+              aria-label="Switch to dark theme"
+            >
+              <span class="theme-icon" aria-hidden="true">
+                <svg
+                  class="icon-sun"
+                  viewBox="0 0 24 24"
+                  width="18"
+                  height="18"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  hidden
+                >
+                  <circle cx="12" cy="12" r="4"></circle>
+                  <path
+                    d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
+                  ></path>
+                </svg>
+
+                <svg
+                  class="icon-moon"
+                  viewBox="0 0 24 24"
+                  width="18"
+                  height="18"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+                </svg>
+              </span>
+            </button>
+
+            <button
+              type="button"
+              id="menu-toggle"
+              class="icon-btn menu-btn"
+              aria-label="Open navigation menu"
+              aria-expanded="false"
+              aria-controls="mobile-menu"
+            >
+              <span class="menu-icon" aria-hidden="true">☰</span>
+            </button>
+          </div>
         </div>
+
+        <nav
+          id="mobile-menu"
+          class="mobile-nav"
+          aria-label="Mobile Navigation"
+          hidden
+        >
+          <ul class="mobile-nav-list">
+            <li><a href="#about" class="mobile-nav-link">About</a></li>
+            <li><a href="#skills" class="mobile-nav-link">Skills</a></li>
+            <li><a href="#what-i-do" class="mobile-nav-link">What I Do</a></li>
+            <li><a href="#projects" class="mobile-nav-link">Projects</a></li>
+            <li><a href="#contact" class="mobile-nav-link">Contact</a></li>
+          </ul>
+        </nav>
       </div>
-    </nav>
+    </header>
 
-    <!-- hero section -->
-    <section class="hero-section pt-5" id="hero">
-      <div class="px-4 py-5 mt-5 text-center container">
-        <img
-          class="d-block mx-auto mb-4 rounded-pill"
-          src="https://avatars.githubusercontent.com/u/110989310?v=4"
-          alt="IoT Icon"
-          width="150"
-        />
+    <main id="main-content">
+      <!-- 1. HERO SECTION -->
+      <section id="hero" class="hero-section">
+        <div class="container hero-grid">
+          <!-- Left Column: Intro, Bio, btns & Metrics -->
+          <div class="hero-content">
+            <p class="hero-greeting">Hello, I'm</p>
 
-        <span class="h4 text-info fw-light animate__animated animate__bounce"
-          >Hello, I'm</span
-        >
-        <h1
-          class="display-3 fw-bold text-light mt-3 mb-3 animate__animated animate__bounce"
-        >
-          Thoon Phyo Aung
-        </h1>
+            <h1 class="hero-title">
+              Thoon Phyo <span class="text-gradient">Aung</span>
+            </h1>
 
-        <div class="col-lg-6 mx-auto mb-5">
-          <p class="lead mb-4 text-secondary">
-            Building real-world technology solutions with
-            <span class="text-info">Web Development</span>,
-            <span class="text-warning">Python</span> &
-            <span class="text-success">IoT</span>.
-          </p>
+            <p class="hero-role">
+              @Rane • Full-Stack Developer &amp; IoT Enthusiast
+            </p>
+
+            <p class="hero-description">
+              "Self-taught developer from Myanmar passionate about creating
+              modern web applications and smart IoT systems. From JavaScript,
+              React, and Python/Django on the web to ESP32 sensors and MQTT
+              automation in hardware—I love building complete, end-to-end
+              solutions."
+            </p>
+
+            <div class="hero-btns">
+              <a href="#projects" class="btn btn-primary">Explore Projects</a>
+
+              <a
+                href="assets/Thoon_Phyo_Aung_CV.pdf"
+                download="Thoon-Phyo-Aung-CV.pdf"
+                class="btn btn-tint"
+              >
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="7 10 12 15 17 10"></polyline>
+                  <line x1="12" x2="12" y1="15" y2="3"></line>
+                </svg>
+                <span>Download CV</span>
+              </a>
+            </div>
+
+            <div class="hero-metrics">
+              <div class="metric-item">
+                <span class="metric-value">2021</span>
+                <span class="metric-label">Building Since</span>
+              </div>
+              <div class="metric-item">
+                <span class="metric-value metric-accent">4+</span>
+                <span class="metric-label">Web &amp; IoT Projects</span>
+              </div>
+              <div class="metric-item">
+                <span class="metric-value">50+</span>
+                <span class="metric-label">GitHub Commits</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Avatar + Ring + Floating Badges -->
+          <div class="hero-visual">
+            <div class="avatar-wrapper">
+              <div class="avatar-pulse" aria-hidden="true"></div>
+
+              <div class="avatar-ring">
+                <div class="avatar-frame">
+                  <img
+                    src="assets/avatar.png"
+                    alt="Avatar of Thoon Phyo Aung"
+                    class="avatar-img"
+                  />
+                </div>
+              </div>
+
+              <div class="floating-badge badge-top" aria-hidden="true">
+                <!-- Arduino Infinity Icon -->
+                <svg
+                  class="badge-icon icon-arduino"
+                  viewBox="0 0 24 24"
+                  width="16"
+                  height="16"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M12 12c-1.5-3-3.5-4.5-5.5-4.5a4.5 4.5 0 0 0 0 9c2 0 4-1.5 5.5-4.5Zm0 0c1.5 3 3.5 4.5 5.5 4.5a4.5 4.5 0 0 0 0-9c-2 0-4 1.5-5.5 4.5Z"
+                  ></path>
+                  <path d="M5 12h3M16 12h3M17.5 10.5v3"></path>
+                </svg>
+              </div>
+
+              <div class="floating-badge badge-bottom" aria-hidden="true">
+                <!-- VS Code Ribbon Icon -->
+                <svg
+                  class="badge-icon icon-vscode"
+                  viewBox="0 0 24 24"
+                  width="16"
+                  height="16"
+                  fill="currentColor"
+                  fill-rule="evenodd"
+                >
+                  <path
+                    d="M17.5 2.5 21 4.2v15.6l-3.5 1.7-8.7-7.8-4.5 3.4-1.8-1.4L6.2 12 2.5 8.3l1.8-1.4 4.5 3.4 8.7-7.8Zm0 4.9L11.8 12l5.7 4.6V7.4Z"
+                  ></path>
+                </svg>
+              </div>
+
+              <div class="floating-badge badge-side" aria-hidden="true">
+                <!-- Git Branch Icon -->
+                <svg
+                  class="badge-icon icon-git"
+                  viewBox="0 0 24 24"
+                  width="16"
+                  height="16"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <line x1="6" x2="6" y1="3" y2="15"></line>
+                  <circle cx="18" cy="6" r="3"></circle>
+                  <circle cx="6" cy="18" r="3"></circle>
+                  <path d="M18 9a9 9 0 0 1-9 9"></path>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. ABOUT ME (Polaroid Photo Card Left + Story & Socials Right) -->
+      <section id="about" class="section section-alt">
+        <div class="container">
+          <div class="about-split">
+            <aside class="card polaroid-card">
+              <div class="polaroid-frame">
+                <img
+                  src="assets/avatar.png"
+                  alt="Portrait of Thoon Phyo Aung"
+                />
+              </div>
+              <div class="polaroid-caption">
+                <h2 class="profile-card-name">Thoon Phyo Aung</h2>
+                <p class="profile-card-role">
+                  Full-Stack Developer &amp; IoT Enthusiast • Myanmar
+                </p>
+              </div>
+            </aside>
+
+            <div class="about-story">
+              <h2 class="section-title">About Me</h2>
+              <p>
+                You can call me <strong>Rane</strong> — a self-taught developer
+                from Myanmar with hands-on experience in both web development
+                and embedded/IoT systems. Since 2021, I have enjoyed turning
+                curiosity into practical software and hardware projects.
+              </p>
+              <p>
+                On the web side, I build applications with HTML, CSS,
+                JavaScript, React, Tailwind CSS, and Python/Django. In hardware
+                and IoT, I work with ESP32 and Arduino boards, sensors, motor
+                control, and MQTT cloud integration.
+              </p>
+              <p>
+                I built <strong>MakerHub MM</strong> to help young learners in
+                Myanmar explore coding and electronics, and I am currently
+                rebuilding it in React with Tailwind CSS. Alongside my current
+                projects, I am expanding my learning into Node.js, Next.js,
+                DevOps basics, real-workplace collaboration workflows, and
+                agentic coding.
+              </p>
+
+              <!-- Social Icon Row under About Me (like sister's layout) -->
+              <div class="about-socials" aria-label="Social profiles">
+                <a
+                  href="https://github.com/ThoonPhyoAung"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="social-icon-btn"
+                  aria-label="GitHub profile"
+                  title="GitHub"
+                >
+                  <svg
+                    class="social-svg"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <path
+                      fill="currentColor"
+                      d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"
+                    />
+                  </svg>
+                </a>
+
+                <a
+                  href="https://www.linkedin.com/in/thoon-phyo-aung-/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="social-icon-btn"
+                  aria-label="LinkedIn profile"
+                  title="LinkedIn"
+                >
+                  <svg
+                    class="social-svg"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <path
+                      fill="currentColor"
+                      d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"
+                    />
+                  </svg>
+                </a>
+
+                <a
+                  href="mailto:thoonphyo141@gmail.com"
+                  class="social-icon-btn"
+                  aria-label="Send email"
+                  title="Email"
+                >
+                  <span aria-hidden="true">✉</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. TECHNICAL SKILLS (Shi-style Pill Tabs + 4-Column Compact Cards) -->
+      <section id="skills" class="section" aria-labelledby="skills-title">
+        <div class="container">
+          <div class="section-header centered">
+            <h2 id="skills-title" class="section-title">Technical Skills</h2>
+            <p class="section-subtitle">
+              Tools and technologies I apply in projects, alongside areas I am
+              still learning.
+            </p>
+          </div>
 
           <div
-            class="d-grid gap-3 d-sm-flex justify-content-sm-center mt-5 mb-5"
+            id="skills-nav"
+            class="skills-nav"
+            role="tablist"
+            aria-label="Filter skills by category"
           >
             <button
               type="button"
-              class="btn btn-gradient btn-lg rounded-pill fw-bold text-white hero-buttons"
+              class="skill-tab-btn is-active"
+              role="tab"
+              aria-selected="true"
+              data-skill-tab="web"
             >
-              <a class="nav-link" href="#projects">
-                <i class="fa-solid fa-diagram-project"></i> View Projects</a
-              >
+              Web dev
             </button>
             <button
               type="button"
-              class="btn btn-outline-light btn-lg rounded-pill hero-buttons"
+              class="skill-tab-btn"
+              role="tab"
+              aria-selected="false"
+              data-skill-tab="iot"
             >
-              <a href="#contact" class="btn-contact"
-                ><i class="fa-solid fa-envelope"></i> Contact Me</a
-              >
+              Embedded & IOT
+            </button>
+            <button
+              type="button"
+              class="skill-tab-btn"
+              role="tab"
+              aria-selected="false"
+              data-skill-tab="tools"
+            >
+              Tools
+            </button>
+            <button
+              type="button"
+              class="skill-tab-btn"
+              role="tab"
+              aria-selected="false"
+              data-skill-tab="soft"
+            >
+              Soft skills
             </button>
           </div>
 
-          <!-- social icons link -->
-          <div class="hero-social">
-            <a
-              href="https://github.com/ThoonPhyoAung/"
-              target="_blank"
-              class="social-link"
-            >
-              <i class="fab fa-github"></i>
-            </a>
-            <a
-              href="https://www.instagram.com/thoon_phyo_?igsh=MWt1YzA0eWJ3ODZ4dQ=="
-              target="_blank"
-              class="social-link"
-            >
-              <i class="fab fa-instagram"></i>
-            </a>
-            <a
-              href="https://www.linkedin.com/in/thoon-phyo-3223192b9/"
-              target="_blank"
-              class="social-link"
-            >
-              <i class="fab fa-linkedin"></i>
-            </a>
+          <!-- JS will render skill cards inside here -->
+          <ul id="skills-grid" class="skills-compact-grid"></ul>
+        </div>
+      </section>
+
+      <!-- 4. WHAT I DO (3 Horizontal Tinted Strips) -->
+      <section
+        id="what-i-do"
+        class="section section-alt"
+        aria-labelledby="what-i-do-heading"
+      >
+        <div class="container">
+          <div class="section-header centered">
+            <h2 id="what-i-do-heading" class="section-title">What I Do</h2>
+          </div>
+
+          <div class="pillars-stack">
+            <!-- Strip 1: Teal -->
+            <article class="pillar-strip pillar-teal">
+              <div class="pillar-header">
+                <span class="pillar-icon" aria-hidden="true">
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    width="22"
+                    height="22"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="2" y1="12" x2="22" y2="12"></line>
+                    <path
+                      d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"
+                    ></path>
+                  </svg>
+                </span>
+                <h3>Full-Stack Web Applications</h3>
+              </div>
+              <p>
+                Building responsive React and Django web applications, retail
+                POS dashboards, REST API integrations, and clean CRUD backends.
+              </p>
+            </article>
+
+            <!-- Strip 2: Cyan -->
+            <article class="pillar-strip pillar-cyan">
+              <div class="pillar-header">
+                <span class="pillar-icon" aria-hidden="true">
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    width="22"
+                    height="22"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <rect
+                      x="4"
+                      y="4"
+                      width="16"
+                      height="16"
+                      rx="2"
+                      ry="2"
+                    ></rect>
+                    <rect x="9" y="9" width="6" height="6"></rect>
+                    <line x1="9" y1="1" x2="9" y2="4"></line>
+                    <line x1="15" y1="1" x2="15" y2="4"></line>
+                    <line x1="9" y1="20" x2="9" y2="23"></line>
+                    <line x1="15" y1="20" x2="15" y2="23"></line>
+                    <line x1="20" y1="9" x2="23" y2="9"></line>
+                    <line x1="20" y1="14" x2="23" y2="14"></line>
+                    <line x1="1" y1="9" x2="4" y2="9"></line>
+                    <line x1="1" y1="14" x2="4" y2="14"></line>
+                  </svg>
+                </span>
+                <h3>Embedded Systems &amp; IoT Automation</h3>
+              </div>
+              <p>
+                Programming ESP32, ESP32-S3, and Arduino microcontrollers with
+                water-level sensors, relay protection, physical overrides, and
+                MQTT cloud dashboards.
+              </p>
+            </article>
+
+            <!-- Strip 3: Mint -->
+            <article class="pillar-strip pillar-mint">
+              <div class="pillar-header">
+                <span class="pillar-icon" aria-hidden="true">
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    width="22"
+                    height="22"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path
+                      d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"
+                    ></path>
+                  </svg>
+                </span>
+                <h3>Hardware Diagnostics &amp; Learning Platforms</h3>
+              </div>
+              <p>
+                Hands-on soldering, multimeter circuit testing, basic PCB
+                design, and hardware troubleshooting alongside building MakerHub
+                MM for electronics and IoT learners.
+              </p>
+            </article>
           </div>
         </div>
+      </section>
 
-        <div class="scroll-indicator mt-6">
-          <a href="#about">
-            <i class="fas fa-chevron-down"></i>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- about section -->
-    <section class="about-section" id="about">
-      <div class="container">
-        <div class="p-5 text-center">
-          <h2 class="h1 text-white fw-bold">About Me</h2>
-          <p class="lead about-title-label">
-            Get to know the developer behind the code
-          </p>
-        </div>
-
-        <div class="row featurette">
-          <div class="col-lg-5 mb-4 mb-lg-0 d-flex justify-content-center">
-            <div class="col-md-6 mb-md-0 p-md-4 d-flex justify-content-center">
-              <i class="fa-solid fa-user rounded-4 p-5 about-icon"></i>
-            </div>
-          </div>
-          <div class="col-lg-7">
-            <h2
-              class="featurette-heading fw-normal lh-1 text-info fw-bold mb-4 about-p-title"
-            >
-              Web & Python Developer | IoT Enthusiast
-            </h2>
-            <p class="about-text mb-4 fs-6 about-p-text">
-              I focus on web development and Python backend development,
-              building responsive and user-friendly web applications. Alongside
-              web technologies, I explore IoT and embedded systems using ESP32
-              and Arduino.
+      <!-- ==================== PART 5: PROJECTS ==================== -->
+      <section id="projects" class="section" aria-labelledby="projects-heading">
+        <div class="container">
+          <div class="section-header centered">
+            <h2 id="projects-heading" class="section-title">Projects</h2>
+            <p class="section-subtitle">
+              Real-world web applications and embedded IoT builds. Filter by
+              category below.
             </p>
-            <p class="about-text mb-5 fs-6 about-p-text">
-              I enjoy combining software and hardware to create practical
-              solutions that solve real-world problems. My journey started with
-              curiosity about how things work, and now I build things that make
-              a difference.
-            </p>
-            <p class="about-text text-secondary"></p>
-            <div class="d-flex flex-row about-stats">
-              <div class="stat-item p-2">
-                <span class="stat-number">10+</span>
-                <span class="stat-label">Repositories</span>
-              </div>
-              <div class="stat-item p-2">
-                <span class="stat-number">3+</span>
-                <span class="stat-label">Years Experience</span>
-              </div>
-              <div class="stat-item p-2">
-                <span class="stat-number">5+</span>
-                <span class="stat-label">Projects Completed</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- skills section -->
-    <section class="skills-section" id="skills">
-      <div class="container">
-        <div class="p-5 text-center">
-          <h2 class="h1 text-white fw-bold">Skills & Technologies</h2>
-          <p class="lead about-title-label">
-            Tools I use to bring ideas to life
-          </p>
-        </div>
-
-        <div class="row row-cols-1 row-cols-md-2 g-4">
-          <!-- frontend skills -->
-          <div class="col-lg-6 mx-auto">
-            <div class="card skill-card border-0 shadow-lg h-100">
-              <div class="card-body p-4 p-lg-5">
-                <h5
-                  class="card-title h3 text-white mb-4 d-flex align-items-center justify-content-center justify-content-lg-start"
-                >
-                  <i class="fas fa-laptop-code text-info me-3"></i> Frontend
-                  Development
-                </h5>
-
-                <div
-                  class="d-flex flex-wrap gap-3 justify-content-center justify-content-lg-start"
-                >
-                  <span class="badge py-2 px-3 rounded-pill skill-badge fs-6">
-                    <i class="fab fa-html5 text-danger me-1"></i> HTML5
-                  </span>
-
-                  <span class="badge py-2 px-3 rounded-pill skill-badge fs-6">
-                    <i class="fab fa-css3-alt text-primary me-1"></i> CSS3
-                  </span>
-
-                  <span class="badge py-2 px-3 rounded-pill skill-badge fs-6">
-                    <i class="fab fa-js text-warning me-1"></i> JavaScript
-                  </span>
-
-                  <span class="badge py-2 px-3 rounded-pill skill-badge fs-6">
-                    <i class="fab fa-react text-info me-1"></i> React
-                  </span>
-
-                  <span class="badge py-2 px-3 rounded-pill skill-badge fs-6">
-                    <i class="fab fa-bootstrap text-purple me-1"></i> Bootstrap
-                  </span>
-
-                  <span class="badge py-2 px-3 rounded-pill skill-badge fs-6">
-                    <i class="fas fa-wind text-info me-1"></i> Tailwind CSS
-                  </span>
-                </div>
-              </div>
-            </div>
           </div>
 
-          <!-- backend skills -->
-          <div class="col-lg-6 mx-auto">
-            <div class="card skill-card border-0 shadow-lg h-100">
-              <div class="card-body p-4 p-lg-5">
-                <h5
-                  class="card-title h3 text-white mb-4 d-flex align-items-center justify-content-center justify-content-lg-start"
-                >
-                  <i class="fas fa-server text-info me-3"></i> Backend
-                  Development
-                </h5>
-
-                <div
-                  class="d-flex flex-wrap gap-3 justify-content-center justify-content-lg-start"
-                >
-                  <span class="badge py-2 px-3 rounded-pill skill-badge fs-6">
-                    <i class="fab fa-python text-warning me-1"></i> Python
-                  </span>
-
-                  <span class="badge py-2 px-3 rounded-pill skill-badge fs-6">
-                    <i class="fas fa-cubes text-success me-1"></i> Django
-                  </span>
-
-                  <span class="badge py-2 px-3 rounded-pill skill-badge fs-6">
-                    <i class="fas fa-flask text-light me-1"></i> Flask
-                  </span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- IOT skills -->
-          <div class="col-lg-6 mx-auto">
-            <div class="card skill-card border-0 shadow-lg h-100">
-              <div class="card-body p-4 p-lg-5">
-                <h5
-                  class="card-title h3 text-white mb-4 d-flex align-items-center justify-content-center justify-content-lg-start"
-                >
-                  <i class="fas fa-microchip text-info me-3"></i> IoT & Hardware
-                </h5>
-
-                <div
-                  class="d-flex flex-wrap gap-3 justify-content-center justify-content-lg-start"
-                >
-                  <span class="badge py-2 px-3 rounded-pill skill-badge fs-6">
-                    <i class="fas fa-infinity text-info me-1"></i> Arduino
-                  </span>
-
-                  <span class="badge py-2 px-3 rounded-pill skill-badge fs-6">
-                    <i class="fas fa-wifi text-success me-1"></i> ESP32
-                  </span>
-
-                  <span class="badge py-2 px-3 rounded-pill skill-badge fs-6">
-                    <i class="fas fa-file-code text-primary me-1"></i> C/C++
-                  </span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Tools -->
-          <div class="col-lg-6 mx-auto">
-            <div class="card skill-card border-0 shadow-lg h-100">
-              <div class="card-body p-4 p-lg-5">
-                <h5
-                  class="card-title h3 text-white mb-4 d-flex align-items-center justify-content-center justify-content-lg-start"
-                >
-                  <i class="fas fa-tools text-info me-3"></i> Tools & Others
-                </h5>
-
-                <div
-                  class="d-flex flex-wrap gap-3 justify-content-center justify-content-lg-start"
-                >
-                  <span class="badge py-2 px-3 rounded-pill skill-badge fs-6">
-                    <i class="fab fa-git-alt text-danger me-1"></i> Git
-                  </span>
-
-                  <span class="badge py-2 px-3 rounded-pill skill-badge fs-6">
-                    <i class="fab fa-github text-white me-1"></i> GitHub
-                  </span>
-
-                  <span class="badge py-2 px-3 rounded-pill skill-badge fs-6">
-                    <i class="fas fa-code text-primary me-1"></i> VS Code
-                  </span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- projects section -->
-    <section class="projects-section" id="projects">
-      <div class="container">
-        <div class="p-5 text-center">
-          <h2 class="h1 text-white fw-bold">My Projects</h2>
-          <p class="lead about-title-label">
-            Showcasing my work in Web Development &amp; IoT
-          </p>
-        </div>
-
-        <!-- Filter Buttons -->
-        <div class="d-grid gap-3 d-sm-flex justify-content-sm-center mt-5">
-          <button
-            type="button"
-            class="btn btn-outline-light btn-lg rounded-pill projects-btn active"
-            data-filter="all"
+          <!-- Filter Controls -->
+          <div
+            class="project-filters"
+            role="group"
+            aria-label="Filter projects by category"
           >
-            <i class="fas fa-th-large me-1"></i> All
-          </button>
-          <button
-            type="button"
-            class="btn btn-outline-light btn-lg rounded-pill projects-btn"
-            data-filter="web"
-          >
-            <i class="fas fa-globe me-1"></i> Web Dev
-          </button>
-          <button
-            type="button"
-            class="btn btn-outline-light btn-lg rounded-pill projects-btn"
-            data-filter="iot"
-          >
-            <i class="fas fa-microchip me-1"></i> IoT
-          </button>
-        </div>
-
-        <div class="album py-5">
-          <div class="container">
-            <!-- Web Development Section -->
-            <div
-              class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-4 mb-5 project-row"
-              id="web-dev"
+            <button
+              type="button"
+              class="filter-btn is-active"
+              data-filter="All"
+              aria-pressed="true"
             >
-              <!-- project 1 -->
-              <!-- Project: MakerHub MM Platform -->
-              <div class="col project-card-item" data-category="web">
-                <div
-                  class="card project-card border-0 shadow-lg h-100 rounded-4"
-                >
-                  <div class="project-img-container">
-                    <div class="github-slide-tab text-center">
-                      <a
-                        href="https://github.com/ThoonPhyoAung/makerhub-mm"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        <i class="fab fa-github"></i> GitHub Code
-                      </a>
-                    </div>
-
-                    <img
-                      src="images/makerhub_mm.png"
-                      class="card-img"
-                      alt="MakerHub MM Web Platform"
-                    />
-                  </div>
-
-                  <div class="card-body p-4 text-white">
-                    <div
-                      class="d-flex align-items-center justify-content-center justify-content-lg-start mb-1 text-info"
-                      style="
-                        font-size: 0.7rem;
-                        letter-spacing: 2px;
-                        text-transform: uppercase;
-                        font-weight: 600;
-                      "
-                    >
-                      <i class="fas fa-laptop-code me-2"></i> Web Development
-                    </div>
-
-                    <div
-                      class="d-flex align-items-center justify-content-center justify-content-lg-start mb-2"
-                    >
-                      <h5 class="fw-bold mb-0">MakerHub MM</h5>
-                    </div>
-
-                    <p
-                      class="project-text small mb-3"
-                      style="text-align: justify; min-height: 80px"
-                    >
-                      A dedicated hub for Myanmar’s IoT makers and developers.
-                      Features component sharing, hardware listing, and learning
-                      resources designed to streamline collaboration and project
-                      building.
-                    </p>
-
-                    <div
-                      class="mb-4 d-flex flex-wrap justify-content-center justify-content-lg-start gap-2"
-                    >
-                      <span
-                        class="badge bg-dark border border-secondary text-secondary p-2 rounded-3"
-                      >
-                        <i class="fab fa-html5 text-danger me-1"></i> HTML5
-                      </span>
-                      <span
-                        class="badge bg-dark border border-secondary text-secondary p-2 rounded-3"
-                      >
-                        <i class="fab fa-css3-alt text-primary me-1"></i> CSS3
-                      </span>
-                      <span
-                        class="badge bg-dark border border-secondary text-secondary p-2 rounded-3"
-                      >
-                        <i
-                          class="fab fa-bootstrap me-1"
-                          style="color: #7952b3"
-                        ></i>
-                        Bootstrap 5
-                      </span>
-                      <span
-                        class="badge bg-dark border border-secondary text-secondary p-2 rounded-3"
-                      >
-                        <i class="fab fa-js text-warning me-1"></i> JavaScript
-                      </span>
-                      <span
-                        class="badge bg-dark border border-secondary text-secondary p-2 rounded-3"
-                      >
-                        <i class="fas fa-rocket text-primary me-1"></i> Vercel
-                      </span>
-                    </div>
-
-                    <a
-                      href="https://makerhub-mm.vercel.app/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="btn btn-outline-info w-100 rounded-pill"
-                    >
-                      Live Demo <i class="fas fa-external-link-alt ms-1"></i>
-                    </a>
-                  </div>
-                </div>
-              </div>
-
-              <!-- project 2 -->
-              <!-- Project: Personal Developer Portfolio -->
-              <div class="col project-card-item" data-category="web">
-                <div
-                  class="card project-card border-0 shadow-lg h-100 rounded-4"
-                >
-                  <div class="project-img-container">
-                    <div class="github-slide-tab text-center">
-                      <a
-                        href="https://github.com/ThoonPhyoAung/my-portfolio"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        <i class="fab fa-github"></i> GitHub Code
-                      </a>
-                    </div>
-
-                    <img
-                      src="images/my-portfolio.png"
-                      class="card-img"
-                      alt="Thoon Phyo Aung Developer Portfolio"
-                    />
-                  </div>
-
-                  <div class="card-body p-4 text-white">
-                    <div
-                      class="d-flex align-items-center justify-content-center justify-content-lg-start mb-1 text-info"
-                      style="
-                        font-size: 0.7rem;
-                        letter-spacing: 2px;
-                        text-transform: uppercase;
-                        font-weight: 600;
-                      "
-                    >
-                      <i class="fas fa-user-code me-2"></i> Web Development
-                    </div>
-
-                    <div
-                      class="d-flex align-items-center justify-content-center justify-content-lg-start mb-2"
-                    >
-                      <h5 class="fw-bold mb-0">Thoon Phyo Aung's Portfolio</h5>
-                    </div>
-
-                    <p
-                      class="project-text small mb-3"
-                      style="text-align: justify; min-height: 80px"
-                    >
-                      Personal portfolio website highlighting Full-Stack Web and
-                      IoT capabilities. Features animated radial gradient
-                      backgrounds, responsive layouts, categorized project
-                      sections, and direct contact integration.
-                    </p>
-
-                    <div
-                      class="mb-4 d-flex flex-wrap justify-content-center justify-content-lg-start gap-2"
-                    >
-                      <span
-                        class="badge bg-dark border border-secondary text-secondary p-2 rounded-3"
-                      >
-                        <i class="fab fa-react text-info me-1"></i> React.js
-                      </span>
-                      <span
-                        class="badge bg-dark border border-secondary text-secondary p-2 rounded-3"
-                      >
-                        <i
-                          class="fab fa-bootstrap me-1"
-                          style="color: #7952b3"
-                        ></i>
-                        Bootstrap 5
-                      </span>
-                      <span
-                        class="badge bg-dark border border-secondary text-secondary p-2 rounded-3"
-                      >
-                        <i class="fab fa-js text-warning me-1"></i> JavaScript
-                      </span>
-                      <span
-                        class="badge bg-dark border border-secondary text-secondary p-2 rounded-3"
-                      >
-                        <i class="fas fa-rocket text-primary me-1"></i> Vercel
-                      </span>
-                    </div>
-
-                    <a
-                      href="https://my-portfolio-phi-one-20.vercel.app/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="btn btn-outline-info w-100 rounded-pill"
-                    >
-                      Live Demo <i class="fas fa-external-link-alt ms-1"></i>
-                    </a>
-                  </div>
-                </div>
-              </div>
-
-              <!-- project 3 -->
-              <div class="col project-card-item" data-category="web">
-                <div
-                  class="card project-card border-0 shadow-lg h-100 rounded-4"
-                >
-                  <div class="project-img-container">
-                    <div class="github-slide-tab text-center">
-                      <a
-                        href="https://github.com/ThoonPhyo/Serene-Sips/"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        <i class="fab fa-github"></i> GitHub Code
-                      </a>
-                    </div>
-
-                    <img
-                      src="images/serenesips.png"
-                      class="card-img"
-                      alt="Serene Sips"
-                    />
-                  </div>
-
-                  <div class="card-body p-4 text-white">
-                    <div
-                      class="d-flex align-items-center justify-content-center justify-content-lg-start mb-1 text-info"
-                      style="
-                        font-size: 0.7rem;
-                        letter-spacing: 2px;
-                        text-transform: uppercase;
-                        font-weight: 600;
-                      "
-                    >
-                      <i class="fas fa-laptop-code me-2"></i> Web Development
-                    </div>
-                    <div
-                      class="d-flex align-items-center justify-content-center justify-content-lg-start mb-2"
-                    >
-                      <h5 class="fw-bold mb-0">Serene Sips</h5>
-                    </div>
-
-                    <p
-                      class="project-text small mb-3"
-                      style="text-align: justify; min-height: 80px"
-                    >
-                      A modern and minimalist cafe landing page designed to
-                      showcase premium coffee blends and a cozy ambiance. The
-                      project focuses on clean UI/UX, responsive layouts, and
-                      elegant typography for coffee lovers.
-                    </p>
-
-                    <div
-                      class="mb-4 d-flex flex-wrap justify-content-center justify-content-lg-start gap-2"
-                    >
-                      <span
-                        class="badge bg-dark border border-secondary text-secondary p-2 rounded-3"
-                      >
-                        <i class="fab fa-html5 text-danger me-1"></i> HTML5
-                      </span>
-                      <span
-                        class="badge bg-dark border border-secondary text-secondary p-2 rounded-3"
-                      >
-                        <i class="fab fa-css3-alt text-primary me-1"></i> CSS3
-                      </span>
-                      <span
-                        class="badge bg-dark border border-secondary text-secondary p-2 rounded-3"
-                      >
-                        <i class="fab fa-js text-warning me-1"></i> JavaScript
-                      </span>
-                      <span
-                        class="badge bg-dark border border-secondary text-secondary p-2 rounded-3"
-                      >
-                        <i class="fas fa-rocket text-primary me-1"></i> Vercel
-                      </span>
-                    </div>
-
-                    <a
-                      href="https://serene-sips-neon.vercel.app/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="btn btn-outline-info w-100 rounded-pill"
-                    >
-                      Live Demo <i class="fas fa-external-link-alt ms-1"></i>
-                    </a>
-                  </div>
-                </div>
-              </div>
-
-              <!-- project 4 -->
-              <div class="col project-card-item" data-category="iweb">
-                <div
-                  class="card project-card border-0 shadow-lg h-100 rounded-4"
-                >
-                  <div class="project-img-container">
-                    <div class="github-slide-tab text-center">
-                      <a
-                        href="https://github.com/ThoonPhyo/Arduino-Learning-Hub/"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        <i class="fab fa-github"></i> GitHub Code
-                      </a>
-                    </div>
-
-                    <img
-                      src="images/a_l_h.png"
-                      class="card-img"
-                      alt="Arduino Learning Hub MM"
-                    />
-                  </div>
-
-                  <div class="card-body p-4 text-white">
-                    <div
-                      class="d-flex align-items-center justify-content-center justify-content-lg-start mb-1 text-info"
-                      style="
-                        font-size: 0.7rem;
-                        letter-spacing: 2px;
-                        text-transform: uppercase;
-                        font-weight: 600;
-                      "
-                    >
-                      <i class="fas fa-laptop-code me-2"></i> Web Development
-                    </div>
-                    <div
-                      class="d-flex align-items-center justify-content-center justify-content-lg-start mb-2"
-                    >
-                      <h5 class="fw-bold mb-0">Arduino Learning Hub MM</h5>
-                    </div>
-
-                    <p
-                      class="project-text small mb-3"
-                      style="text-align: justify; min-height: 80px"
-                    >
-                      A dedicated educational platform for Myanmar electronics
-                      enthusiasts. It provides structured tutorials, circuit
-                      diagrams, and real-world IoT project guides to bridge the
-                      gap between theory and practical engineering.
-                    </p>
-
-                    <div
-                      class="mb-4 d-flex flex-wrap justify-content-center justify-content-lg-start gap-2"
-                    >
-                      <span
-                        class="badge bg-dark border border-secondary text-secondary p-2 rounded-3"
-                      >
-                        <i class="fab fa-html5 text-danger me-1"></i> HTML5
-                      </span>
-                      <span
-                        class="badge bg-dark border border-secondary text-secondary p-2 rounded-3"
-                      >
-                        <i
-                          class="fab fa-bootstrap me-1"
-                          style="color: #7952b3"
-                        ></i>
-                        Bootstrap 5
-                      </span>
-                      <span
-                        class="badge bg-dark border border-secondary text-secondary p-2 rounded-3"
-                      >
-                        <i class="fab fa-js text-warning me-1"></i> JavaScript
-                      </span>
-                      <span
-                        class="badge bg-dark border border-secondary text-secondary p-2 rounded-3"
-                      >
-                        <i class="fas fa-rocket text-primary me-1"></i> Vercel
-                      </span>
-                    </div>
-
-                    <a
-                      href="https://arduino-learning-hub-mm.vercel.app/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="btn btn-outline-info w-100 rounded-pill"
-                    >
-                      Live Demo <i class="fas fa-external-link-alt ms-1"></i>
-                    </a>
-                  </div>
-                </div>
-              </div>
-
-              <!-- project 5 -->
-              <!-- Project: IoT Store E-Commerce Frontend -->
-              <div class="col project-card-item" data-category="web">
-                <div
-                  class="card project-card border-0 shadow-lg h-100 rounded-4"
-                >
-                  <div class="project-img-container">
-                    <div class="github-slide-tab text-center">
-                      <a
-                        href="https://github.com/ThoonPhyoAung/iot-store-html-css"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        <i class="fab fa-github"></i> GitHub Code
-                      </a>
-                    </div>
-
-                    <img
-                      src="images/iot-store-html-css.png"
-                      class="card-img"
-                      alt="IoT Accessories E-commerce Store"
-                    />
-                  </div>
-
-                  <div class="card-body p-4 text-white">
-                    <div
-                      class="d-flex align-items-center justify-content-center justify-content-lg-start mb-1 text-info"
-                      style="
-                        font-size: 0.7rem;
-                        letter-spacing: 2px;
-                        text-transform: uppercase;
-                        font-weight: 600;
-                      "
-                    >
-                      <i class="fas fa-shopping-cart me-2"></i> Web Development
-                    </div>
-
-                    <div
-                      class="d-flex align-items-center justify-content-center justify-content-lg-start mb-2"
-                    >
-                      <h5 class="fw-bold mb-0">IoT Accessories Store</h5>
-                    </div>
-
-                    <p
-                      class="project-text small mb-3"
-                      style="text-align: justify; min-height: 80px"
-                    >
-                      A professional-grade frontend e-commerce platform tailored
-                      for makers. Features minimalist tech UI layouts, technical
-                      hardware spec displays (voltage, pinouts), and
-                      mobile-responsive controls.
-                    </p>
-
-                    <div
-                      class="mb-4 d-flex flex-wrap justify-content-center justify-content-lg-start gap-2"
-                    >
-                      <span
-                        class="badge bg-dark border border-secondary text-secondary p-2 rounded-3"
-                      >
-                        <i
-                          class="fab fa-bootstrap me-1"
-                          style="color: #7952b3"
-                        ></i>
-                        Bootstrap 5
-                      </span>
-                      <span
-                        class="badge bg-dark border border-secondary text-secondary p-2 rounded-3"
-                      >
-                        <i class="fab fa-html5 text-danger me-1"></i> HTML5
-                      </span>
-                      <span
-                        class="badge bg-dark border border-secondary text-secondary p-2 rounded-3"
-                      >
-                        <i class="fab fa-css3-alt text-primary me-1"></i> CSS3
-                      </span>
-                      <span
-                        class="badge bg-dark border border-secondary text-secondary p-2 rounded-3"
-                      >
-                        <i class="fas fa-rocket text-primary me-1"></i> Vercel
-                      </span>
-                    </div>
-
-                    <a
-                      href="https://iot-store-html-css.vercel.app/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="btn btn-outline-info w-100 rounded-pill"
-                    >
-                      Live Demo <i class="fas fa-external-link-alt ms-1"></i>
-                    </a>
-                  </div>
-                </div>
-              </div>
-
-              <!-- project 6 -->
-              <div class="col project-card-item" data-category="web">
-                <div
-                  class="card project-card border-0 shadow-lg h-100 rounded-4"
-                >
-                  <div class="project-img-container">
-                    <div class="github-slide-tab text-center">
-                      <a
-                        href="https://github.com/ThoonPhyo/iphone17-launch-page"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        <i class="fab fa-github"></i> GitHub Code
-                      </a>
-                    </div>
-
-                    <img
-                      src="images/iphone17.png"
-                      class="card-img"
-                      alt="iPhone 17 Launch Page"
-                    />
-                  </div>
-
-                  <div class="card-body p-4 text-white">
-                    <div
-                      class="d-flex align-items-center justify-content-center justify-content-lg-start mb-1 text-info"
-                      style="
-                        font-size: 0.7rem;
-                        letter-spacing: 2px;
-                        text-transform: uppercase;
-                        font-weight: 600;
-                      "
-                    >
-                      <i class="fas fa-laptop-code me-2"></i> Web Development
-                    </div>
-                    <div
-                      class="d-flex align-items-center justify-content-center justify-content-lg-start mb-2"
-                    >
-                      <h5 class="fw-bold mb-0">iPhone 17 Launch Page</h5>
-                    </div>
-
-                    <p
-                      class="project-text small mb-3"
-                      style="text-align: justify; min-height: 80px"
-                    >
-                      A high-performance conceptual landing page for the iPhone
-                      17. This project features a stunning dark-themed UI,
-                      smooth scroll animations, and focuses on visual
-                      storytelling with a premium responsive layout.
-                    </p>
-
-                    <div
-                      class="mb-4 d-flex flex-wrap justify-content-center justify-content-lg-start gap-2"
-                    >
-                      <span
-                        class="badge bg-dark border border-secondary text-secondary p-2 rounded-3"
-                      >
-                        <i class="fab fa-html5 text-danger me-1"></i> HTML5
-                      </span>
-                      <span
-                        class="badge bg-dark border border-secondary text-secondary p-2 rounded-3"
-                      >
-                        <i class="fab fa-css3-alt text-primary me-1"></i> CSS3
-                      </span>
-                      <span
-                        class="badge bg-dark border border-secondary text-secondary p-2 rounded-3"
-                      >
-                        <i class="fab fa-js text-warning me-1"></i> JavaScript
-                      </span>
-                      <span
-                        class="badge bg-dark border border-secondary text-secondary p-2 rounded-3"
-                      >
-                        <i class="fas fa-rocket text-primary me-1"></i> Vercel
-                      </span>
-                    </div>
-
-                    <a
-                      href="https://iphone17-launch-page.vercel.app/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="btn btn-outline-info w-100 rounded-pill"
-                    >
-                      Live Demo <i class="fas fa-external-link-alt ms-1"></i>
-                    </a>
-                  </div>
-                </div>
-              </div>
-
-              <!-- project 7 -->
-              <div class="col project-card-item" data-category="web">
-                <div
-                  class="card project-card border-0 shadow-lg h-100 rounded-4"
-                >
-                  <div class="project-img-container">
-                    <div class="github-slide-tab text-center">
-                      <a
-                        href="https://github.com/ThoonPhyo/Creanova"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        <i class="fab fa-github"></i> GitHub Code
-                      </a>
-                    </div>
-
-                    <img
-                      src="images/crenova.png"
-                      class="card-img"
-                      alt="Creanova"
-                    />
-                  </div>
-
-                  <div class="card-body p-4 text-white">
-                    <div
-                      class="d-flex align-items-center justify-content-center justify-content-lg-start mb-1 text-info"
-                      style="
-                        font-size: 0.7rem;
-                        letter-spacing: 2px;
-                        text-transform: uppercase;
-                        font-weight: 600;
-                      "
-                    >
-                      <i class="fas fa-laptop-code me-2"></i> Web Development
-                    </div>
-                    <div
-                      class="d-flex align-items-center justify-content-center justify-content-lg-start mb-2"
-                    >
-                      <h5 class="fw-bold mb-0">Creanova</h5>
-                    </div>
-
-                    <p
-                      class="project-text small mb-3"
-                      style="text-align: justify; min-height: 80px"
-                    >
-                      A professional creative agency landing page designed to
-                      showcase digital innovation and artistic excellence. This
-                      project features a sleek, interactive UI with a focus on
-                      modern branding, high-quality visuals, and a seamless user
-                      experience for design-driven businesses.
-                    </p>
-
-                    <div
-                      class="mb-4 d-flex flex-wrap justify-content-center justify-content-lg-start gap-2"
-                    >
-                      <span
-                        class="badge bg-dark border border-secondary text-secondary p-2 rounded-3"
-                      >
-                        <i class="fab fa-html5 text-danger me-1"></i> HTML5
-                      </span>
-                      <span
-                        class="badge bg-dark border border-secondary text-secondary p-2 rounded-3"
-                      >
-                        <i
-                          class="fab fa-bootstrap me-1"
-                          style="color: #7952b3"
-                        ></i>
-                        Bootstrap 5
-                      </span>
-                      <span
-                        class="badge bg-dark border border-secondary text-secondary p-2 rounded-3"
-                      >
-                        <i class="fab fa-js text-warning me-1"></i> JavaScript
-                      </span>
-                      <span
-                        class="badge bg-dark border border-secondary text-secondary p-2 rounded-3"
-                      >
-                        <i class="fas fa-rocket text-primary me-1"></i> Vercel
-                      </span>
-                    </div>
-
-                    <a
-                      href="https://creanova-iota.vercel.app/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="btn btn-outline-info w-100 rounded-pill"
-                    >
-                      Live Demo <i class="fas fa-external-link-alt ms-1"></i>
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- iot projects -->
-            <div
-              class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-4 mb-3 project-row"
-              id="iot"
+              All
+            </button>
+            <button
+              type="button"
+              class="filter-btn"
+              data-filter="Web Apps"
+              aria-pressed="false"
             >
-              <!-- project 1 -->
-              <!-- Project: ESP32-S3 Water Level & Motor Control System -->
-              <div class="col project-card-item" data-category="iot">
-                <div
-                  class="card project-card border-0 shadow-lg h-100 rounded-4"
-                >
-                  <div class="project-img-container">
-                    <div class="github-slide-tab text-center">
-                      <a
-                        href="https://github.com/ThoonPhyoAung/esp32-ubidots-waterlevel"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        <i class="fab fa-github"></i> GitHub Code
-                      </a>
-                    </div>
-
-                    <img
-                      src="https://github.com/ThoonPhyoAung/esp32-ubidots-waterlevel/blob/main/circuit_image.png?raw=true"
-                      class="card-img"
-                      alt="ESP32-S3 Water Level & Motor Control System"
-                    />
-                  </div>
-
-                  <div class="card-body p-4 text-white">
-                    <div
-                      class="d-flex align-items-center justify-content-center justify-content-lg-start mb-1 text-info"
-                      style="
-                        font-size: 0.7rem;
-                        letter-spacing: 2px;
-                        text-transform: uppercase;
-                        font-weight: 600;
-                      "
-                    >
-                      <i class="fas fa-microchip me-2"></i> IoT Automation
-                    </div>
-
-                    <div
-                      class="d-flex align-items-center justify-content-center justify-content-lg-start mb-2"
-                    >
-                      <h5 class="fw-bold mb-0">
-                        ESP32-S3 Water &amp; Motor Control
-                      </h5>
-                    </div>
-
-                    <p
-                      class="project-text small mb-3"
-                      style="text-align: justify; min-height: 80px"
-                    >
-                      A dual-mode (Auto/Manual) smart water management system
-                      powered by ESP32-S3 and HC-SR04 ultrasonic sensors.
-                      Streams real-time water percentage over MQTT to Ubidots,
-                      featuring rate-limit protections and physical button
-                      overrides.
-                    </p>
-
-                    <div
-                      class="mb-4 d-flex flex-wrap justify-content-center justify-content-lg-start gap-2"
-                    >
-                      <span
-                        class="badge bg-dark border border-secondary text-secondary p-2 rounded-3"
-                      >
-                        <i class="fas fa-microchip text-warning me-1"></i>
-                        ESP32-S3
-                      </span>
-                      <span
-                        class="badge bg-dark border border-secondary text-secondary p-2 rounded-3"
-                      >
-                        <i class="fas fa-cloud text-info me-1"></i> Ubidots
-                        (MQTT)
-                      </span>
-                      <span
-                        class="badge bg-dark border border-secondary text-secondary p-2 rounded-3"
-                      >
-                        <i class="fas fa-wave-square text-primary me-1"></i>
-                        HC-SR04
-                      </span>
-                      <span
-                        class="badge bg-dark border border-secondary text-secondary p-2 rounded-3"
-                      >
-                        <i class="fas fa-code text-success me-1"></i> C++ /
-                        PubSubClient
-                      </span>
-                    </div>
-
-                    <a
-                      href="https://github.com/ThoonPhyoAung/esp32-ubidots-waterlevel"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="btn btn-outline-info w-100 rounded-pill"
-                    >
-                      View Source Code <i class="fab fa-github ms-1"></i>
-                    </a>
-                  </div>
-                </div>
-              </div>
-
-              <!-- project 2 -->
-              <div class="col project-card-item" data-category="iot">
-                <div
-                  class="card project-card border-0 shadow-lg h-100 rounded-4"
-                >
-                  <div class="project-img-container">
-                    <div class="github-slide-tab text-center">
-                      <a
-                        href="https://github.com/ThoonPhyo/Arduino-Smart-Motar-Control-V-2.0"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        <i class="fab fa-github"></i> GitHub Code
-                      </a>
-                    </div>
-
-                    <img
-                      src="images/circuit_image.png"
-                      class="card-img"
-                      alt="Smart Motor Control"
-                    />
-                  </div>
-
-                  <div class="card-body p-4 text-white">
-                    <div
-                      class="d-flex align-items-center justify-content-center justify-content-lg-start mb-1 text-info"
-                      style="
-                        font-size: 0.7rem;
-                        letter-spacing: 2px;
-                        text-transform: uppercase;
-                        font-weight: 600;
-                      "
-                    >
-                      <i class="fas fa-microchip me-2"></i> IoT Automation
-                    </div>
-
-                    <div
-                      class="d-flex align-items-center justify-content-center justify-content-lg-start mb-2"
-                    >
-                      <h5 class="fw-bold mb-0">Smart Motor Control</h5>
-                    </div>
-
-                    <p
-                      class="project-text small mb-3"
-                      style="text-align: justify; min-height: 80px"
-                    >
-                      An advanced IoT solution for automated motor management.
-                      This project features real-time monitoring, dry-run
-                      protection, and remote switching capabilities using ESP32.
-                      It is designed to handle high-power AC submersible pumps
-                      with professional-grade safety.
-                    </p>
-
-                    <div
-                      class="mb-4 d-flex flex-wrap justify-content-center justify-content-lg-start gap-2"
-                    >
-                      <span
-                        class="badge bg-dark border border-secondary text-secondary p-2 rounded-3"
-                      >
-                        <i class="fas fa-microchip text-warning me-1"></i>
-                        Arduino UNO
-                      </span>
-                      <span
-                        class="badge bg-dark border border-secondary text-secondary p-2 rounded-3"
-                      >
-                        <i class="fas fa-code text-primary me-1"></i> C++
-                        (Arduino)
-                      </span>
-                      <span
-                        class="badge bg-dark border border-secondary text-secondary p-2 rounded-3"
-                      >
-                        <i class="fas fa-bolt text-danger me-1"></i> Relay
-                        Control
-                      </span>
-                    </div>
-
-                    <a
-                      href="https://github.com/ThoonPhyo/Arduino-Smart-Motar-Control-V-2.0"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="btn btn-outline-info w-100 rounded-pill"
-                    >
-                      View Source Code <i class="fab fa-github ms-1"></i>
-                    </a>
-                  </div>
-                </div>
-              </div>
-
-              <!-- project 3 -->
-              <div class="col project-card-item" data-category="iot">
-                <div
-                  class="card project-card border-0 shadow-lg h-100 rounded-4"
-                >
-                  <div class="project-img-container">
-                    <div class="github-slide-tab text-center">
-                      <a
-                        href="https://github.com/ThoonPhyo/Smart-Motar-Control"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        <i class="fab fa-github"></i> GitHub Code
-                      </a>
-                    </div>
-
-                    <img
-                      src="images/Screenshot 2026-03-20 065217.png"
-                      class="card-img"
-                      alt="GSM Motor Control"
-                    />
-                  </div>
-
-                  <div class="card-body p-4 text-white">
-                    <div
-                      class="d-flex align-items-center justify-content-center justify-content-lg-start mb-1 text-info"
-                      style="
-                        font-size: 0.7rem;
-                        letter-spacing: 2px;
-                        text-transform: uppercase;
-                        font-weight: 600;
-                      "
-                    >
-                      <i class="fas fa-microchip me-2"></i> IoT Automation
-                    </div>
-                    <div
-                      class="d-flex align-items-center justify-content-center justify-content-lg-start mb-2"
-                    >
-                      <i class="fas fa-sms text-info me-2"></i>
-                      <h5 class="fw-bold mb-0">GSM Motor Control</h5>
-                    </div>
-
-                    <p
-                      class="project-text small mb-3"
-                      style="text-align: justify; min-height: 80px"
-                    >
-                      A GSM-based IoT solution for remote motor management. This
-                      project integrates a SIM module to allow users to control
-                      and monitor water pumps via SMS or phone calls, providing
-                      a reliable wireless control system for areas without
-                      stable internet connectivity.
-                    </p>
-
-                    <div
-                      class="mb-4 d-flex flex-wrap justify-content-center justify-content-lg-start gap-2"
-                    >
-                      <span
-                        class="badge bg-dark border border-secondary text-secondary p-2 rounded-3"
-                      >
-                        <i class="fas fa-sim-card text-success me-1"></i>
-                        SIM800L/GSM
-                      </span>
-                      <span
-                        class="badge bg-dark border border-secondary text-secondary p-2 rounded-3"
-                      >
-                        <i class="fas fa-microchip text-warning me-1"></i>
-                        Arduino UNO
-                      </span>
-                      <span
-                        class="badge bg-dark border border-secondary text-secondary p-2 rounded-3"
-                      >
-                        <i class="fas fa-plug text-danger me-1"></i> Relay
-                        Control
-                      </span>
-                      <span
-                        class="badge bg-dark border border-secondary text-secondary p-2 rounded-3"
-                      >
-                        <i class="fas fa-code text-primary me-1"></i> C++
-                        (Arduino)
-                      </span>
-                    </div>
-
-                    <a
-                      href="https://github.com/ThoonPhyo/Smart-Motar-Control"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="btn btn-outline-info w-100 rounded-pill"
-                    >
-                      View Source Code <i class="fab fa-github ms-1"></i>
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
+              Web Apps
+            </button>
+            <button
+              type="button"
+              class="filter-btn"
+              data-filter="Embedded IoT"
+              aria-pressed="false"
+            >
+              Embedded IoT
+            </button>
           </div>
-        </div>
-      </div>
-    </section>
 
-    <!-- Filter Logic -->
-    <script>
-      document.addEventListener("DOMContentLoaded", () => {
-        const filterBtns = document.querySelectorAll(".projects-btn");
-        const webSection = document.getElementById("web-dev");
-        const iotSection = document.getElementById("iot");
+          <!-- Live Count -->
+          <p
+            id="projects-count"
+            class="projects-count"
+            aria-live="polite"
+            hidden
+          ></p>
 
-        if (!webSection || !iotSection) return;
-
-        filterBtns.forEach((btn) => {
-          btn.addEventListener("click", () => {
-            // 1. Update Active State on Buttons
-            filterBtns.forEach((b) => b.classList.remove("active"));
-            btn.classList.add("active");
-
-            const filter = btn.getAttribute("data-filter");
-
-            // 2. Smoothly Toggle Sections
-            const toggleDisplay = (element, show) => {
-              if (show) {
-                element.style.display = "flex";
-                setTimeout(() => {
-                  element.style.opacity = "1";
-                }, 10);
-              } else {
-                element.style.opacity = "0";
-                element.style.display = "none";
-              }
-            };
-
-            if (filter === "all") {
-              toggleDisplay(webSection, true);
-              toggleDisplay(iotSection, true);
-            } else if (filter === "web") {
-              toggleDisplay(webSection, true);
-              toggleDisplay(iotSection, false);
-            } else if (filter === "iot") {
-              toggleDisplay(webSection, false);
-              toggleDisplay(iotSection, true);
-            }
-          });
-        });
-      });
-    </script>
-
-    <!-- =================================================================================== -->
-    <!-- Contact Section - Formspree Connected & AI Assisted  (Formspree Connected)          -->
-    <!-- =================================================================================== -->
-    <section class="contact-section py-5" id="contact">
-      <div class="container">
-        <div class="row justify-content-center">
-          <div class="col-12 text-center mb-4">
-            <h2 class="h1 text-white fw-bold">Get In Touch</h2>
-            <p class="lead about-title-label mb-2">
-              Have a project, IoT idea, or collaboration in mind? Let's talk!
-            </p>
-            <!-- Acknowledgment of AI collaboration -->
-            <p class="text-secondary small">
-              <i class="fas fa-robot me-1 text-info"></i> Designed &amp; refined
-              through developer &amp; AI collaboration
-            </p>
-          </div>
-        </div>
-
-        <div class="row justify-content-center">
-          <!-- Centered Working Formspree Contact Form -->
-          <div class="col-lg-8 col-md-10">
-            <div
-              class="p-4 p-md-5 contact-form rounded-4 border border-secondary border-opacity-25 bg-dark text-white shadow-lg"
+          <!-- Carousel: [ < ]  [ Cards ]  [ > ] -->
+          <div class="projects-carousel">
+            <button
+              type="button"
+              id="projects-prev"
+              class="carousel-btn"
+              aria-label="Previous project"
+              hidden
             >
-              <form
-                action="https://formspree.io/f/xlgqalwr"
-                method="POST"
-                class="needs-validation"
+              <svg
+                viewBox="0 0 24 24"
+                width="18"
+                height="18"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
               >
-                <div class="row g-3">
-                  <div class="col-sm-6">
-                    <label for="Name" class="form-label">Name</label>
-                    <input
-                      type="text"
-                      name="name"
-                      class="form-control bg-dark text-white border-secondary"
-                      id="Name"
-                      placeholder="Your Name"
-                      required
-                    />
-                  </div>
+                <polyline points="15 18 9 12 15 6" />
+              </svg>
+            </button>
 
-                  <div class="col-sm-6">
-                    <label for="email" class="form-label">Email</label>
-                    <input
-                      type="email"
-                      name="email"
-                      class="form-control bg-dark text-white border-secondary"
-                      id="email"
-                      placeholder="you@example.com"
-                      required
-                    />
-                  </div>
+            <!-- JS will render project cards inside here -->
+            <div id="projects-grid" class="projects-grid"></div>
 
-                  <div class="col-12">
-                    <label for="subject" class="form-label">
-                      Subject <span class="text-secondary">(Optional)</span>
-                    </label>
-                    <input
-                      type="text"
-                      name="subject"
-                      class="form-control bg-dark text-white border-secondary"
-                      id="subject"
-                      placeholder="Project / Collaboration / Query"
-                    />
-                  </div>
+            <button
+              type="button"
+              id="projects-next"
+              class="carousel-btn"
+              aria-label="Next project"
+              hidden
+            >
+              <svg
+                viewBox="0 0 24 24"
+                width="18"
+                height="18"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <polyline points="9 18 15 12 9 6" />
+              </svg>
+            </button>
+          </div>
 
-                  <div class="col-12">
-                    <label for="message" class="form-label">Message</label>
-                    <textarea
-                      name="message"
-                      class="form-control bg-dark text-white border-secondary"
-                      id="message"
-                      rows="5"
-                      placeholder="Write your message here..."
-                      required
-                    ></textarea>
-                  </div>
-                </div>
+          <!-- Empty State -->
+          <p id="projects-empty" class="projects-empty" hidden>
+            No projects found in this category.
+          </p>
+        </div>
+      </section>
 
-                <button
-                  class="w-100 btn btn-info btn-lg mt-4 rounded-4 p-3 text-dark fw-bold"
-                  type="submit"
+      <!-- ==================== PART 6: CONTACT ==================== -->
+      <section
+        id="contact"
+        class="section section-alt"
+        aria-labelledby="contact-heading"
+      >
+        <div class="container">
+          <div class="section-header centered">
+            <h2 id="contact-heading" class="section-title">Get In Touch</h2>
+            <p class="section-subtitle">
+              Interested in working together or have a question about my web and
+              IoT projects? Send a message below or email me directly.
+            </p>
+          </div>
+
+          <div class="contact-layout">
+            <!-- Direct Contact (No outer box, individual boxes for each contact method) -->
+            <div class="contact-info-card">
+              <h3>Direct Contact</h3>
+              <p class="contact-note">
+                I'm always interested in new opportunities, collaborations, or
+                just a chat about technology. Feel free to reach out via the
+                form or my social channels.
+              </p>
+
+              <div class="contact-details">
+                <a
+                  class="contact-item-link"
+                  href="mailto:thoonphyo141@gmail.com"
                 >
-                  <i class="fa-solid fa-paper-plane me-2"></i> Send Message
-                </button>
-              </form>
+                  <svg
+                    class="contact-icon"
+                    viewBox="0 0 24 24"
+                    width="18"
+                    height="18"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                  </svg>
+                  <span>thoonphyo141@gmail.com</span>
+                </a>
+
+                <a class="contact-item-link" href="tel:+959762499500">
+                  <svg
+                    class="contact-icon"
+                    viewBox="0 0 24 24"
+                    width="18"
+                    height="18"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"
+                    ></path>
+                  </svg>
+                  <span>+959762499500</span>
+                </a>
+
+                <a
+                  class="contact-item-link"
+                  href="https://github.com/ThoonPhyoAung"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <svg
+                    class="contact-icon"
+                    viewBox="0 0 24 24"
+                    width="18"
+                    height="18"
+                    fill="currentColor"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.69-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11.02 11.02 0 0 1 5.77 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.24 2.75.12 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"
+                    ></path>
+                  </svg>
+                  <span>github.com/ThoonPhyoAung</span>
+                </a>
+              </div>
             </div>
+
+            <!-- Contact Form -->
+            <form id="contact-form" class="card contact-form" novalidate>
+              <div class="form-group">
+                <label for="contact-name" class="form-label">Name</label>
+                <input
+                  type="text"
+                  id="contact-name"
+                  name="name"
+                  class="form-input"
+                  placeholder="Your full name"
+                  autocomplete="name"
+                  aria-describedby="name-error"
+                  required
+                />
+                <p id="name-error" class="field-error" role="alert" hidden></p>
+              </div>
+
+              <div class="form-group">
+                <label for="contact-email" class="form-label">Email</label>
+                <input
+                  type="email"
+                  id="contact-email"
+                  name="email"
+                  class="form-input"
+                  placeholder="you@example.com"
+                  autocomplete="email"
+                  aria-describedby="email-error"
+                  required
+                />
+                <p id="email-error" class="field-error" role="alert" hidden></p>
+              </div>
+
+              <div class="form-group">
+                <div class="label-row">
+                  <label for="contact-message" class="form-label"
+                    >Message</label
+                  >
+                  <span
+                    id="message-count"
+                    class="char-count"
+                    aria-live="polite"
+                  >
+                    0 / 500 characters
+                  </span>
+                </div>
+                <textarea
+                  id="contact-message"
+                  name="message"
+                  class="form-input form-textarea"
+                  rows="5"
+                  placeholder="Write your message (20 to 500 characters)..."
+                  aria-describedby="message-count message-error"
+                  required
+                ></textarea>
+                <p
+                  id="message-error"
+                  class="field-error"
+                  role="alert"
+                  hidden
+                ></p>
+              </div>
+
+              <button type="submit" class="btn btn-primary submit-btn">
+                Send Message
+              </button>
+
+              <p
+                id="form-status"
+                class="form-status"
+                role="status"
+                aria-live="polite"
+                hidden
+              ></p>
+            </form>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </main>
 
-    <!-- footer section -->
-    <footer class="footer-section" id="footer">
-      <div class="container">
-        <div class="text-center">
-          <div class="footer-social mb-3">
-            <a
-              href="https://github.com/ThoonPhyoAung"
-              target="_blank"
-              class="footer-social-link"
-            >
-              <i class="fab fa-github"></i>
-            </a>
-            <a
-              href="https://www.instagram.com/thoon_phyo_?igsh=MWt1YzA0eWJ3ODZ4dQ=="
-              target="_blank"
-              class="footer-social-link"
-            >
-              <i class="fab fa-instagram"></i>
-            </a>
-            <a
-              href="https://linkedin.com"
-              target="_blank"
-              class="footer-social-link"
-            >
-              <i class="fab fa-linkedin"></i>
-            </a>
-          </div>
-          <!-- Copyright & Stack -->
-          <p class="lead about-title-label fs-6 mb-2 text-light">
-            © <span id="current-year">2026</span> Thoon Phyo Aung. Powered by
-            <span class="text-info">Python</span> &amp;
-            <span class="text-warning">Embedded Systems</span>
-          </p>
-          <p class="footer-credit">
-            Web Developer | Python Developer | IoT Enthusiast
-          </p>
-        </div>
-
-        <div class="row featurette"></div>
+    <!-- ==================== PART 7: FOOTER ==================== -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p class="footer-copy">
+          © <span id="footer-year">2026</span> Thoon Phyo Aung. All rights
+          reserved.
+        </p>
+        <a href="#top" class="footer-top-link">Back to top ↑</a>
       </div>
     </footer>
-
-    <!-- Bootstrap JS -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   </body>
 </html>
