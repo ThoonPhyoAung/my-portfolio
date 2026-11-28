@@ -1,24 +1,23 @@
-# 🚀 Thoon Phyo Aung — Developer Portfolio
+# Personal Portfolio & Projects
 
-Welcome to my personal developer portfolio! This site showcases my journey, projects, and skills as an aspiring **Full-Stack Web & IoT Engineer**. Built with a modern dark theme and interactive UI components, it highlights both my web applications and hardware/IoT solutions.
+A personal developer portfolio showcasing web applications and embedded IoT hardware/software projects, deployed from the `portfolio` directory of the `Lets_TechClub_fullstack-course` repository.
 
----
+## Project Overview
 
-## 🌟 Key Features
+The `portfolio` folder showcases selected projects across web development and embedded IoT systems—including **MakerHub MM**, **Stationery Store Django POS**, **ESP32-S3 Smart Water & Motor Control**, and **Smart Motor Control System**—along with direct contact details and an interactive contact form.
 
-* **Modern Dark UI:** Responsive layout with smooth gradients, custom CSS animations, and interactive component cards.
-* **Working Contact System:** Integrated with **Formspree** for real-time message delivery directly to my email.
-* **Categorized Project Showcase:** Sections highlighting full-stack web platforms and embedded IoT automation projects.
-* **Social & Platform Links:** Quick access to active deployments (Vercel) and source repositories (GitHub).
+- **Live Demo:** [View on Vercel](https://letstechclubfullstack-course-portfo.vercel.app/)
 
----
+## Features
 
-## 🛠️ Tech Stack & Services
+- **Project Filtering & Carousel:** Filter projects by category (`All`, `Web Apps`, `Embedded IoT`), view live project counts (`#projects-count`), and scroll smoothly through project cards.
+- **Responsive Layout:** Built to adapt across mobile, tablet, and desktop screens.
+- **Contact Form Validation:** Includes real-time input feedback, character count tracking (`20–500 characters`), error messages, and form reset on submission.
+- **Footer & Navigation:** Clean footer layout with quick return-to-top navigation.
 
-### **Frontend & UI**
-* **Frameworks/Libs:** HTML5, CSS3, Bootstrap 5, JavaScript (ES6+), React.js, Tailwind CSS
-* **Icons & Styling:** FontAwesome, Custom CSS Animations
+## Setup
 
+<<<<<<< HEAD
 ### **Backend & Services**
 * **Form Handling:** [Formspree](https://formspree.io) (Serverless contact form endpoint)
 * **Backend Frameworks:** Python (Django / Flask)
@@ -48,3 +47,9 @@ Welcome to my personal developer portfolio! This site showcases my journey, proj
 ---
 
 *Designed and developed through developer grit & AI collaboration.*
+=======
+1. **Clone the repository and navigate to the `portfolio` folder**
+   ```bash
+   git clone [https://github.com/ThoonPhyoAung/Lets_TechClub_fullstack-course.git](https://github.com/ThoonPhyoAung/Lets_TechClub_fullstack-course.git)
+   cd Lets_TechClub_fullstack-course/portfolio
+>>>>>>> 9c153db (Add v3 fullstack class portfolio)
